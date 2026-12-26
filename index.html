@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183c32">
+
+<title>PHARMACOPEIA | The Pharmaceutical Knowledge Library</title>
+
+<style>
+:root {
+    --green: #183c32;
+    --green-light: #315747;
+    --cream: #f7f5ed;
+    --gold: #c5a66b;
+    --text: #26372f;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+/* HEADER */
+
+header {
+    background: var(--green);
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.logo span {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: white;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
+
+/* HERO */
+
+.hero {
+    background: var(--green);
+    color: white;
+    padding: 85px 8% 105px;
+    text-align: center;
+}
+
+.hero .eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: normal;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.8;
+    color: #e2e8e1;
+    font-size: 15px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 32px;
+    background: var(--gold);
+    color: var(--green);
+    text-decoration: none;
+    letter-spacing: 1px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+.hero-button:hover {
+    background: white;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    padding: 65px 8% 35px;
+}
+
+.intro h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    color: var(--green);
+    margin-bottom: 15px;
+}
+
+.intro p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #69736b;
+}
+
+/* CARDS */
+
+.cards {
+    padding: 35px 7% 75px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 35px 25px;
+    border: 1px solid #e8e4d8;
+    border-radius: 5px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    color: var(--green);
+    margin-bottom: 13px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #737b73;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.card a {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 5px;
+}
+
+/* QUIZ */
+
+.quiz {
+    background: #eae8dc;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.quiz h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    color: var(--green);
+    margin-bottom: 15px;
+}
+
+.quiz p {
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.quiz button {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 6px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.quiz button:hover {
+    background: var(--green-light);
+}
+
+#result {
+    margin-top: 20px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h3 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 11px;
+    color: #d3ddd5;
+    line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    header {
+        padding: 18px 6%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--green);
+        padding: 20px;
+        flex-direction: column;
+        text-align: center;
+        z-index: 10;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .hero {
+        padding: 75px 7%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .intro {
+        padding-top: 50px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        PHARMACOPEIA
+        <span>THE ART OF PHARMACEUTICAL KNOWLEDGE</span>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#library" onclick="closeMenu()">Library</a>
+        <a href="#study" onclick="closeMenu()">Study Room</a>
+        <a href="#progress" onclick="closeMenu()">My Progress</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="eyebrow">WELCOME TO PHARMACOPEIA</div>
+
+    <h1>Knowledge is the<br>best prescription.</h1>
+
+    <p>
+        Ένας σύγχρονος χώρος γνώσης, μελέτης και ανακάλυψης
+        για κάθε φοιτητή Φαρμακευτικής.
+        Ανακάλυψε, μάθε και εξέλιξε τις γνώσεις σου.
+    </p>
+
+    <a href="#library" class="hero-button">
+        EXPLORE THE LIBRARY
+    </a>
+</section>
+
+<section class="intro" id="library">
+    <h2>The Pharmaceutical Knowledge Library</h2>
+
+    <p>
+        Your personal space for learning, practicing
+        and mastering pharmaceutical sciences.
+    </p>
+</section>
+
+<section class="cards">
+
+    <div class="card">
+        <div class="card-icon">⚗️</div>
+        <h3>Library</h3>
+        <p>
+            Οργανωμένο εκπαιδευτικό υλικό,
+            σημειώσεις και επιστημονικές πληροφορίες
+            για τα μαθήματα της Φαρμακευτικής.
+        </p>
+        <a href="#library">EXPLORE</a>
+    </div>
+
+    <div class="card" id="study">
+        <div class="card-icon">📖</div>
+        <h3>Study Room</h3>
+        <p>
+            Ένας χώρος για εξάσκηση, επανάληψη,
+            quizzes και flashcards.
+            Μάθε με τον δικό σου ρυθμό.
+        </p>
+        <a href="#quiz">START STUDYING</a>
+    </div>
+
+    <div class="card" id="progress">
+        <div class="card-icon">✦</div>
+        <h3>My Progress</h3>
+        <p>
+            Παρακολούθησε την πρόοδό σου,
+            αξιολόγησε τις γνώσεις σου
+            και ανακάλυψε τα επόμενα βήματα.
+        </p>
+        <a href="#progress">COMING SOON</a>
+    </div>
+
+</section>
+
+<section class="quiz" id="quiz">
+
+    <h2>Test Your Knowledge</h2>
+
+    <p>
+        Which amino acid is the precursor of serotonin?
+    </p>
+
+    <div>
+        <button onclick="checkAnswer('a')">Tyrosine</button>
+        <button onclick="checkAnswer('b')">Tryptophan</button>
+        <button onclick="checkAnswer('c')">Glycine</button>
+    </div>
+
+    <div id="result"></div>
+
+</section>
+
+<footer>
+    <h3>PHARMACOPEIA</h3>
+
+    <p>
+        THE ART OF PHARMACEUTICAL KNOWLEDGE
+        <br>
+        Learn. Explore. Master.
+        <br><br>
+        © 2026 PHARMACOPEIA
+    </p>
+</footer>
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navigation").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navigation").classList.remove("active");
+}
+
+function checkAnswer(answer) {
+
+    const result = document.getElementById("result");
+
+    if (answer === "b") {
+        result.innerHTML = "✓ Correct! Tryptophan is the precursor of serotonin.";
+    } else {
+        result.innerHTML = "✗ Not quite! Try again.";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
