@@ -1,10 +1,130 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="el">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quiz</title>
-<h1>Η πρώτη μου εφαρμογή 💊</h1>
-<p>Από ποιο αμινοξύ παράγεται η σεροτονίνη;</p>
-<button onclick="alert('Σωστό!')">Τρυπτοφάνη</button>
-<button onclick="alert('Λάθος, δοκίμασε ξανά')">Τυροσίνη</button>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacopeia | Pharmaceutical Knowledge</title>
+  <style>
+    :root {
+      --green: #183c32;
+      --green-light: #315b4b;
+      --cream: #f7f5ed;
+      --white: #ffffff;
+      --gold: #b69a63;
+      --text: #26352e;
+      --muted: #788078;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--cream); color: var(--text); font-family: Georgia, "Times New Roman", serif; }
+    header {
+      background: var(--green); color: white; padding: 24px 7%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+    }
+    .brand { font-size: 25px; letter-spacing: 1px; }
+    .brand span { color: #d3bd8c; }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { color: #eee9dc; text-decoration: none; font: 13px Arial, sans-serif; }
+    .hero { padding: 85px 8% 75px; background: var(--green); color: white; }
+    .eyebrow {
+      color: #d3bd8c; text-transform: uppercase; letter-spacing: 3px;
+      font: 11px Arial, sans-serif; margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(38px, 7vw, 66px); font-weight: normal; max-width: 700px; line-height: 1.12; margin-bottom: 22px; }
+    .hero p { font: 15px/1.8 Arial, sans-serif; color: #d9e0d9; max-width: 510px; }
+    .hero-line { width: 65px; height: 2px; background: var(--gold); margin: 28px 0; }
+    main { max-width: 1100px; margin: auto; padding: 65px 7%; }
+    .section-label { color: var(--gold); font: 11px Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    h2 { font-size: 32px; font-weight: normal; margin-bottom: 14px; }
+    .intro { color: var(--muted); font: 14px/1.7 Arial, sans-serif; margin-bottom: 32px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+    .card { background: var(--white); padding: 27px 23px; border: 1px solid #e8e5da; border-radius: 3px; min-height: 175px; }
+    .card-icon { font-size: 25px; margin-bottom: 19px; }
+    .card h3 { font-size: 21px; font-weight: normal; margin-bottom: 10px; color: var(--green); }
+    .card p { font: 13px/1.7 Arial, sans-serif; color: var(--muted); }
+    .quiz-section { background: #eeece2; padding: 38px 28px; margin-top: 65px; border-left: 3px solid var(--gold); }
+    .quiz-section h2 { font-size: 27px; }
+    .question { font: 15px/1.7 Arial, sans-serif; margin: 22px 0; }
+    .answers { display: flex; gap: 12px; flex-wrap: wrap; }
+    .answers button { background: var(--green); color: white; border: none; padding: 13px 20px; cursor: pointer; font-size: 14px; border-radius: 2px; }
+    .answers button:hover { background: var(--green-light); }
+    #feedback { margin-top: 18px; font: 14px Arial, sans-serif; min-height: 20px; }
+    footer { background: var(--green); color: #d9e0d9; text-align: center; padding: 30px 15px; font: 12px Arial, sans-serif; letter-spacing: 1px; }
+    @media (max-width: 600px) {
+      header { padding: 20px 6%; }
+      nav { gap: 14px; }
+      .hero { padding: 65px 7%; }
+      main { padding: 48px 6%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Pharma<span>copeia</span></div>
+    <nav>
+      <a href="#library">Βιβλιοθήκη</a>
+      <a href="#study">Μελέτη</a>
+      <a href="#progress">Πρόοδος</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">The Pharmaceutical Knowledge Library</div>
+    <h1>Knowledge is the best prescription.</h1>
+    <div class="hero-line"></div>
+    <p>Ένας σύγχρονος χώρος γνώσης, μελέτης και ανακάλυψης για κάθε φοιτητή Φαρμακευτικής.</p>
+  </section>
+
+  <main>
+    <section id="library">
+      <div class="section-label">Explore</div>
+      <h2>Η γνώση σου, οργανωμένη.</h2>
+      <p class="intro">Όλα όσα χρειάζεσαι για τις σπουδές σου, συγκεντρωμένα σε ένα μέρος.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">📚</div>
+          <h3>Βιβλιοθήκη</h3>
+          <p>Σημειώσεις, συγγράμματα, παρουσιάσεις και εκπαιδευτικό υλικό.</p>
+        </article>
+        <article class="card" id="study">
+          <div class="card-icon">🧠</div>
+          <h3>Study Room</h3>
+          <p>Quiz, flashcards και εργαλεία για αποτελεσματική επανάληψη.</p>
+        </article>
+        <article class="card" id="progress">
+          <div class="card-icon">📈</div>
+          <h3>Η πρόοδός μου</h3>
+          <p>Παρακολούθησε την πορεία και την εξέλιξή σου στη μελέτη.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="quiz-section">
+      <div class="section-label">Knowledge check</div>
+      <h2>Ώρα για ένα μικρό quiz.</h2>
+      <p class="question">Από ποιο αμινοξύ παράγεται η σεροτονίνη;</p>
+      <div class="answers">
+        <button onclick="checkAnswer(true)">Τρυπτοφάνη</button>
+        <button onclick="checkAnswer(false)">Τυροσίνη</button>
+      </div>
+      <p id="feedback"></p>
+    </section>
+  </main>
+
+  <footer>PHARMACOPEIA · LEARN · EXPLORE · DISCOVER</footer>
+
+  <script>
+    function checkAnswer(correct) {
+      const feedback = document.getElementById("feedback");
+      if (correct) {
+        feedback.textContent = "✓ Σωστά! Η σεροτονίνη συντίθεται από την τρυπτοφάνη.";
+        feedback.style.color = "#24613e";
+      } else {
+        feedback.textContent = "✕ Όχι ακριβώς! Δοκίμασε ξανά.";
+        feedback.style.color = "#a04438";
+      }
+    }
+  </script>
+</body>
 </html>
+
