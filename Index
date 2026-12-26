@@ -1,0 +1,20 @@
+Pharmacopeia/
+│
+├── index.html
+├── public/
+│   ├── logo.png
+│   └── favicon.ico
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   │   ├── Home
+│   │   ├── Library
+│   │   ├── Courses
+│   │   ├── Quizzes
+│   │   ├── Flashcards
+│   │   └── Profile
+│   ├── styles/
+│   └── services/
+│
+└── package.json
